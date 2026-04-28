@@ -50,6 +50,7 @@ hba_catalog = {
 
 # HBD List (Neutral)
 hbd_list = [
+    'urea, 'glycerol', 'ethylene_glycol',
     '12_butanediol', '13_butanediol', '14_butanediol', '16_hexanediol', '23_butanediol', 
     'malic_acid', 'malonic_acid', 'citric_acid', 'levulinic_acid', 'lactic_acid', 'oxalic_acid',
     'fructose', 'glucose', 'sucrose', 'sorbitol',
