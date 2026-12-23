@@ -5,9 +5,9 @@
 
 ## Overview
 
-This repository holds the Python screening pipeline for predicting infinite-dilution activity coefficients ($\ln \gamma^\infty$), solubility capacities ($C^\infty$), and thermodynamic selectivities ($S^\infty$) of 12 *Sonneratia alba* solutes across 168 binary Deep Eutectic Solvents (DES) and 5 conventional solvents. You evaluate 31,857 discrete state points in total: 105 conventional-solvent points (5 solvents across 21 temperatures from 0 to 100 °C in 5 °C steps) and 31,752 DES points (8 HBAs, 21 HBDs, 9 molar ratios from 1:5 to 5:1, and 21 temperatures).
+Use this Python pipeline to compute infinite-dilution activity coefficients ($\ln \gamma^\infty$), solubility capacities ($C^\infty$), and thermodynamic selectivities ($S^\infty$) for 12 *Sonneratia alba* solutes. The grid spans 31,857 state points: 105 conventional-solvent points (5 solvents across 21 temperatures from 0 to 100 °C in 5 °C steps) and 31,752 binary DES points (8 HBAs, 21 HBDs, 9 molar ratios from 1:5 to 5:1, and 21 temperatures).
 
-For ionic HBAs (`Betaine_Chloride`, `Choline_Chloride`, `N4444Br`, `Sodium_Propionate`), the script models electroneutral stoichiometric dissociation ($n_{\text{cat}} = n_{\text{an}} = n_{\text{HBA}}$) with solutes at true infinite dilution ($x_i = 0$). Solving COSMOspace on active solvent segments with precomputed pure-solute reference potentials and `ProcessPoolExecutor` workers cuts full-grid runtime from hours to minutes on multi-core CPUs.
+Ionic HBAs (`Betaine_Chloride`, `Choline_Chloride`, `N4444Br`, `Sodium_Propionate`) use electroneutral stoichiometric dissociation ($n_{\text{cat}} = n_{\text{an}} = n_{\text{HBA}}$) with solutes at $x_i = 0$. Each worker solves COSMOspace on active solvent segments, subtracts precomputed pure-solute reference potentials, and writes systems in deterministic order across `ProcessPoolExecutor` processes.
 
 **Published winning system (2026 Zenodo dataset):** Sodium propionate:1,3-butanediol (3:1 molar ratio, 60 °C).
 
@@ -15,12 +15,12 @@ For ionic HBAs (`Betaine_Chloride`, `Choline_Chloride`, `N4444Br`, `Sodium_Propi
 
 Select a COSMO-RS parameterization with `--parameterization`:
 
-- `24a` (default): `openCOSMORS24a()` matches ORCA 6.0 `.orcacosmo` files computed at `DFT_BP86_def2-TZVPD_SP`.
-- `default_orca`: `Parameterization("default_orca")` targets `BP86/def2-TZVP` `.orcacosmo` files and reproduces the published 2026 paper and Zenodo dataset.
+- `24a` (default): Use `openCOSMORS24a()` with ORCA 6.0 `DFT_BP86_def2-TZVPD_SP` `.orcacosmo` files.
+- `default_orca`: Use `Parameterization("default_orca")` with `BP86/def2-TZVP` `.orcacosmo` files to reproduce the 2026 paper and Zenodo dataset.
 
 ## Data Availability
 
-Zenodo hosts the raw computational datasets and quantum chemical $\sigma$-profiles under open access:
+Download the raw datasets and quantum chemical $\sigma$-profiles under open access on Zenodo:
 
 https://zenodo.org/records/19659236
 
@@ -32,7 +32,7 @@ Install Python 3.10+ and the packages in `requirements.txt`:
 pip install -r requirements.txt
 ```
 
-You need ORCA 6.0 if you intend to regenerate `.orcacosmo` surface charge files from scratch.
+Install ORCA 6.0 if you regenerate `.orcacosmo` files.
 
 ## Usage
 
@@ -65,10 +65,10 @@ CLI options:
 | `--workers` | CPU count | Worker process count for `ProcessPoolExecutor` |
 | `--hba` | all 8 HBAs | Optional HBA subset for Phase 2 |
 | `--hbd` | all 21 HBDs | Optional HBD subset for Phase 2 |
-| `--overwrite` | off | Replace an existing CSV from scratch |
+| `--overwrite` | off | Replace an existing CSV |
 | `--no-resume` | off | Ignore existing rows and recompute all systems |
 
-Interrupted runs resume at the `(HBA, HBD)` pair boundary. On restart, the script drops any incomplete partial pair before recomputing missing systems.
+Restart an interrupted run to resume at the `(HBA, HBD)` pair boundary. On restart, the pipeline drops any partial pair before recomputing missing systems.
 
 ## Output Schema
 
@@ -95,4 +95,4 @@ Cite the paper if you use this repository or the Zenodo dataset:
 
 ## License
 
-We release this project under the MIT License. See [LICENSE](LICENSE) for full terms.
+MIT License. See [LICENSE](LICENSE).

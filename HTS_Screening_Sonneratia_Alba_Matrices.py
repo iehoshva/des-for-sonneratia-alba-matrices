@@ -816,7 +816,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--overwrite",
         action="store_true",
-        help="Overwrite an existing output CSV from scratch.",
+        help="Overwrite an existing output CSV.",
     )
     parser.add_argument(
         "--no-resume",
