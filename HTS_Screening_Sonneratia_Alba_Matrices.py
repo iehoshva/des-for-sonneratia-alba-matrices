@@ -8,6 +8,14 @@ import os
 from pathlib import Path
 from typing import Sequence
 
+for _blas_var in (
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+):
+    os.environ.setdefault(_blas_var, "1")
+
 import numpy as np
 import pandas as pd
 import scipy.constants as spcon
